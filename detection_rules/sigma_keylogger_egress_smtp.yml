@@ -1,0 +1,42 @@
+title: Conexão SMTP de Saída por Interpretadores de Script Não Homologados
+id: 9b8d4e22-3f1a-4d7c-8a20-667788990002
+status: experimental
+description: >
+  Regra educacional Sigma para identificar processos de script ou automação
+  (Python, PowerShell, WScript) iniciando conexões de saída para portas SMTP
+  padrão (25, 465, 587), comportamento típico de exfiltração automatizada.
+references:
+  - https://attack.mitre.org/techniques/T1048/003/
+  - https://attack.mitre.org/techniques/T1056/001/
+author: Estudo Defensivo Blue Team
+date: 2026-12-16
+tags:
+  - attack.exfiltration
+  - attack.t1048.003
+  - attack.collection
+  - attack.t1056.001
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Initiated: 'true'
+    DestinationPort:
+      - 25
+      - 465
+      - 587
+    Image|endswith:
+      - '\python.exe'
+      - '\pythonw.exe'
+      - '\powershell.exe'
+      - '\pwsh.exe'
+      - '\wscript.exe'
+      - '\cscript.exe'
+  filter_localhost:
+    DestinationIp|startswith:
+      - '127.'
+      - '::1'
+  condition: selection and not filter_localhost
+falsepositives:
+  - Rotinas corporativas de monitoramento que enviam alertas via relay SMTP interno autorizado
+level: high

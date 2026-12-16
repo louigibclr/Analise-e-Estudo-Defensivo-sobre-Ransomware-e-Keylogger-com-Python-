@@ -1,0 +1,19 @@
+# Diretórios de execução do laboratório local
+lab_sandbox/
+backups/
+logs/
+
+# Cache e ambientes virtuais Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Arquivos temporários e de sistema/editor
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
